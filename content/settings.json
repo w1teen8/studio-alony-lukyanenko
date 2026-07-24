@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "name": "Studio Alony Lukyanenko",
+    "shortName": "Alony Lukyanenko",
+    "tagline": "Beauty studio"
+  },
+  "contacts": {
+    "phone": "+380 XX XXX XX XX",
+    "phoneHref": "tel:+380000000000",
+    "instagram": "@alony.lukyanenko",
+    "instagramHref": "https://instagram.com/",
+    "email": "hello@alonylukyanenko.studio",
+    "address": "с. Тарасівка, Київська область, Україна",
+    "mapsUrl": "https://www.google.com/maps/place/Studiya+Al%CA%B9ony+Luk'yanenko/@50.3367725,30.3048148,17z",
+    "mapEmbedUrl": "https://www.google.com/maps?q=50.3367725,30.3048148&z=17&output=embed",
+    "coordinates": { "lat": 50.3367725, "lng": 30.3048148 }
+  },
+  "workingHours": [
+    { "days": "Пн — Пт", "hours": "09:00 — 20:00" },
+    { "days": "Сб", "hours": "10:00 — 18:00" },
+    { "days": "Нд", "hours": "вихідний" }
+  ],
+  "stats": [
+    { "value": "1000+", "label": "Задоволених клієнток" },
+    { "value": "Premium", "label": "Матеріали" },
+    { "value": "Certified", "label": "Спеціалісти" }
+  ]
+}
