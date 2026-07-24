@@ -1,0 +1,110 @@
+[
+  {
+    "id": "haircuts",
+    "title": "Стрижки",
+    "icon": "Scissors",
+    "description": "Індивідуальна стрижка, що підкреслює риси обличчя, структуру волосся та ваш характер.",
+    "duration": "60 хв",
+    "priceFrom": "від 600 ₴",
+    "category": "hair"
+  },
+  {
+    "id": "coloring",
+    "title": "Фарбування волосся",
+    "icon": "Palette",
+    "description": "Балаяж, омбре, складне тонування та стійкі кольори преміум-класу.",
+    "duration": "від 120 хв",
+    "priceFrom": "від 1200 ₴",
+    "category": "hair"
+  },
+  {
+    "id": "restoration",
+    "title": "Відновлення волосся",
+    "icon": "Sparkles",
+    "description": "Кератинове відновлення, ботокс для волосся та глибоке живлення структури.",
+    "duration": "90 хв",
+    "priceFrom": "від 900 ₴",
+    "category": "hair"
+  },
+  {
+    "id": "styling",
+    "title": "Укладка волосся",
+    "icon": "Wind",
+    "description": "Об'ємна укладка, локони та вечірні зачіски для будь-якої події.",
+    "duration": "45 хв",
+    "priceFrom": "від 500 ₴",
+    "category": "hair"
+  },
+  {
+    "id": "manicure",
+    "title": "Манікюр",
+    "icon": "Hand",
+    "description": "Класичний і апаратний манікюр з ідеально стійким покриттям гель-лак.",
+    "duration": "75 хв",
+    "priceFrom": "від 450 ₴",
+    "category": "nails"
+  },
+  {
+    "id": "pedicure",
+    "title": "Педикюр",
+    "icon": "Footprints",
+    "description": "Апаратний педикюр преміум-рівня з естетичним, дбайливим доглядом.",
+    "duration": "90 хв",
+    "priceFrom": "від 650 ₴",
+    "category": "nails"
+  },
+  {
+    "id": "nail-extension",
+    "title": "Нарощування нігтів",
+    "icon": "Gem",
+    "description": "Моделювання ідеальної форми гелем та дизайн будь-якої складності.",
+    "duration": "120 хв",
+    "priceFrom": "від 800 ₴",
+    "category": "nails"
+  },
+  {
+    "id": "eyebrows",
+    "title": "Брови",
+    "icon": "Eye",
+    "description": "Корекція форми, ламінування та фарбування бровей хною.",
+    "duration": "40 хв",
+    "priceFrom": "від 350 ₴",
+    "category": "face"
+  },
+  {
+    "id": "eyelashes",
+    "title": "Вії",
+    "icon": "Feather",
+    "description": "Нарощування, ламінування та фарбування вій для виразного погляду.",
+    "duration": "90 хв",
+    "priceFrom": "від 600 ₴",
+    "category": "face"
+  },
+  {
+    "id": "makeup",
+    "title": "Макіяж",
+    "icon": "Brush",
+    "description": "Денний, вечірній та весільний макіяж під ваш образ і подію.",
+    "duration": "60 хв",
+    "priceFrom": "від 1000 ₴",
+    "category": "face"
+  },
+  {
+    "id": "beauty-care",
+    "title": "Догляд за шкірою",
+    "icon": "Droplet",
+    "description": "Чистка обличчя та відновлюючі процедури для сяючої шкіри.",
+    "duration": "60 хв",
+    "priceFrom": "від 700 ₴",
+    "category": "care"
+  },
+  {
+    "id": "complex",
+    "title": "Комплексні послуги",
+    "icon": "Layers",
+    "description": "Персональні програми краси, що поєднують кілька процедур в один день.",
+    "duration": "від 3 год",
+    "priceFrom": "індивідуально",
+    "category": "care"
+  }
+]

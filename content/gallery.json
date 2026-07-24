@@ -1,0 +1,14 @@
+[
+  { "id": "g1", "category": "hair", "title": "Текстурна стрижка", "aspect": "portrait", "file": "portfolio-hair-01.jpg" },
+  { "id": "g2", "category": "coloring", "title": "Балаяж на темному волоссі", "aspect": "square", "file": "portfolio-coloring-01.jpg" },
+  { "id": "g3", "category": "manicure", "title": "Мінімалістичний манікюр", "aspect": "portrait", "file": "portfolio-manicure-01.jpg" },
+  { "id": "g4", "category": "before-after", "title": "Відновлення кольору: до / після", "aspect": "landscape", "file": "portfolio-before-after-01.jpg" },
+  { "id": "g5", "category": "eyebrows", "title": "Архітектура брів", "aspect": "square", "file": "portfolio-eyebrows-01.jpg" },
+  { "id": "g6", "category": "pedicure", "title": "Естетичний педикюр", "aspect": "portrait", "file": "portfolio-pedicure-01.jpg" },
+  { "id": "g7", "category": "hair", "title": "Об'ємна укладка", "aspect": "square", "file": "portfolio-hair-02.jpg" },
+  { "id": "g8", "category": "coloring", "title": "Тепле карамельне тонування", "aspect": "portrait", "file": "portfolio-coloring-02.jpg" },
+  { "id": "g9", "category": "manicure", "title": "Французький манікюр, нове прочитання", "aspect": "square", "file": "portfolio-manicure-02.jpg" },
+  { "id": "g10", "category": "before-after", "title": "Реставрація волосся: до / після", "aspect": "landscape", "file": "portfolio-before-after-02.jpg" },
+  { "id": "g11", "category": "eyebrows", "title": "Ламінування та фарбування", "aspect": "portrait", "file": "portfolio-eyebrows-02.jpg" },
+  { "id": "g12", "category": "hair", "title": "Вечірній образ", "aspect": "portrait", "file": "portfolio-hair-03.jpg" }
+]
