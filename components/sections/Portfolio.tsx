@@ -57,13 +57,13 @@ export function Portfolio() {
           </div>
         </RevealOnScroll>
 
-        <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3">
+        <div className="mt-12 columns-2 gap-4 sm:columns-3 lg:columns-4">
           {filtered.map((item, i) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setLightboxIndex(i)}
-              className="mb-6 block w-full break-inside-avoid text-left"
+              className="mb-4 block w-full break-inside-avoid text-left"
               data-cursor="magnetic"
             >
               <ImagePlaceholder
@@ -74,7 +74,7 @@ export function Portfolio() {
                 variantIndex={i}
                 className="w-full transition-transform duration-500 ease-luxury hover:-translate-y-1"
               />
-              <p className="mt-3 font-sans text-xs uppercase tracking-[0.12em] text-secondary">
+              <p className="mt-2 font-sans text-[11px] uppercase tracking-[0.1em] text-secondary">
                 {item.title}
               </p>
             </button>
