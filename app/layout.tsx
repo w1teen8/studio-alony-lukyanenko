@@ -24,7 +24,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://studio-alony-lukyanenko.vercel.app";
+const siteUrl = "https://w1teen8.github.io/studio-alony-lukyanenko";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

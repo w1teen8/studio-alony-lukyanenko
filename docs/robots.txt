@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://w1teen8.github.io/studio-alony-lukyanenko/sitemap.xml

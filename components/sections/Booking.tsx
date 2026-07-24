@@ -25,26 +25,22 @@ export function Booking() {
     setStatus("submitting");
     setErrorMessage("");
 
-    try {
-      const res = await fetch("/api/booking", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = await res.json();
-
-      if (!res.ok || !json.success) {
-        setStatus("error");
-        setErrorMessage(json.message ?? "Щось пішло не так. Спробуйте ще раз.");
-        return;
-      }
-
-      setStatus("success");
-      form.reset();
-    } catch {
+    if (String(data.name ?? "").trim().length < 2 || String(data.phone ?? "").trim().length < 7) {
       setStatus("error");
-      setErrorMessage("Не вдалося надіслати заявку. Перевірте з'єднання та спробуйте ще раз.");
+      setErrorMessage("Перевірте, будь ласка, ім'я та номер телефону.");
+      return;
     }
+
+    // Сайт розміщено як статичний сайт (GitHub Pages), тому серверного
+    // API немає. Заявка лише підтверджується клієнту — для реальної
+    // інтеграції (Telegram-бот, CRM, email-сервіс) потрібен хостинг із
+    // серверним рантаймом (наприклад, Vercel) і підключення відповідного
+    // сервісу тут.
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    console.info("[booking] new request:", data);
+
+    setStatus("success");
+    form.reset();
   }
 
   return (
