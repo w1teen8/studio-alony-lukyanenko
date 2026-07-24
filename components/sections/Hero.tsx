@@ -12,20 +12,21 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-16 pt-32"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pb-10 pt-32"
     >
       <div className="absolute inset-0 -z-10">
         <ImagePlaceholder
           aspect="hero"
           label="Фото: героїня студії, натуральне світло"
           file="hero-main.jpg"
+          src={settings.media.heroImage ?? undefined}
           className="h-full w-full rounded-none border-none"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-background/40" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-content flex-col gap-10 px-6 md:px-10">
+      <div className="mx-auto flex w-full max-w-content flex-1 flex-col justify-end gap-10 px-6 md:px-10">
         <h1 className="font-display text-[15vw] leading-[0.95] text-primary sm:text-[10vw] lg:text-[7.5vw]">
           {headline.map((line, i) => (
             <SplitText
@@ -89,7 +90,7 @@ export function Hero() {
       <a
         href="#about"
         aria-label="Прогорнути далі"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-secondary md:flex"
+        className="relative mx-auto mt-10 hidden flex-col items-center gap-2 text-secondary md:flex"
       >
         <span className="font-sans text-[10px] uppercase tracking-[0.3em]">Прокрутіть</span>
         <ChevronDown className="h-4 w-4 animate-bounce" strokeWidth={1.25} />

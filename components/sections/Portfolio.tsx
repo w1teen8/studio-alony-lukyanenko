@@ -70,6 +70,7 @@ export function Portfolio() {
                 aspect={item.aspect}
                 label={item.title}
                 file={item.file}
+                src={item.src}
                 variantIndex={i}
                 className="w-full transition-transform duration-500 ease-luxury hover:-translate-y-1"
               />

@@ -25,6 +25,7 @@ export interface GalleryItem {
   title: string;
   aspect: "portrait" | "square" | "landscape";
   file: string;
+  src?: string;
 }
 
 export interface TeamMember {
@@ -35,6 +36,7 @@ export interface TeamMember {
   instagram: string;
   bio: string;
   file: string;
+  src?: string;
 }
 
 export interface Review {
@@ -80,4 +82,7 @@ export interface Settings {
   };
   workingHours: WorkingHours[];
   stats: Stat[];
+  media: {
+    heroImage: string | null;
+  };
 }

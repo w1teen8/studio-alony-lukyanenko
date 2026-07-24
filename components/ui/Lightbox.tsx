@@ -83,6 +83,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
               aspect="portrait"
               label={current.title}
               file={current.file}
+              src={current.src}
               className="w-full"
             />
             <p className="mt-4 text-center font-sans text-sm uppercase tracking-[0.18em] text-background/70">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { Loader } from "@/components/layout/Loader";
 import { CustomCursor } from "@/components/layout/CustomCursor";
@@ -9,10 +9,10 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { settings } from "@/lib/content";
 
-const fraunces = Fraunces({
+const playfair = Playfair_Display({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-fraunces",
-  weight: ["300", "400", "500", "600"],
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -99,7 +99,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="uk" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="uk" className={`${playfair.variable} ${inter.variable}`}>
       <body className="font-sans font-feature-editorial antialiased">
         <script
           type="application/ld+json"

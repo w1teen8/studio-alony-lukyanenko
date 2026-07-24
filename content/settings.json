@@ -24,5 +24,8 @@
     { "value": "1000+", "label": "Задоволених клієнток" },
     { "value": "Premium", "label": "Матеріали" },
     { "value": "Certified", "label": "Спеціалісти" }
-  ]
+  ],
+  "media": {
+    "heroImage": null
+  }
 }
