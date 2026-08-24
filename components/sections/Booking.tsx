@@ -2,16 +2,16 @@
 
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, AlertCircle } from "lucide-react";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { CheckCircle2, AlertCircle, Phone, Instagram, MapPin, Clock } from "lucide-react";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { SplitText } from "@/components/ui/SplitText";
-import { services, team } from "@/lib/content";
+import { services, settings } from "@/lib/content";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputClass =
-  "w-full border-b border-cardBorder bg-transparent py-3 font-sans text-sm text-primary placeholder:text-secondary/60 outline-none transition-colors focus:border-gold";
+  "w-full border-b border-cream/25 bg-transparent py-3 font-sans text-sm text-cream placeholder:text-cream/40 outline-none transition-colors focus:border-gold [&>option]:text-ink";
 
 export function Booking() {
   const [status, setStatus] = useState<Status>("idle");
@@ -34,8 +34,7 @@ export function Booking() {
     // Сайт розміщено як статичний сайт (GitHub Pages), тому серверного
     // API немає. Заявка лише підтверджується клієнту — для реальної
     // інтеграції (Telegram-бот, CRM, email-сервіс) потрібен хостинг із
-    // серверним рантаймом (наприклад, Vercel) і підключення відповідного
-    // сервісу тут.
+    // серверним рантаймом і підключення відповідного сервісу тут.
     await new Promise((resolve) => setTimeout(resolve, 700));
     console.info("[booking] new request:", data);
 
@@ -44,84 +43,130 @@ export function Booking() {
   }
 
   return (
-    <section id="booking" className="px-6 py-28 md:px-10 md:py-40">
-      <div className="mx-auto grid max-w-content grid-cols-1 gap-16 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <p className="font-sans text-xs uppercase tracking-[0.3em] text-gold">Запис</p>
-          <h2 className="mt-6 font-display text-4xl leading-[1.05] text-primary sm:text-5xl">
-            <SplitText as="span" text="Забронюйте свій" className="block" scrollTrigger />
-            <SplitText as="span" text="час краси" className="block" scrollTrigger delay={0.1} />
-          </h2>
-          <RevealOnScroll delay={0.2}>
-            <p className="mt-6 max-w-sm font-sans text-sm leading-relaxed text-secondary">
-              Заповніть форму — ми зв&apos;яжемось з вами протягом робочого дня,
-              щоб підтвердити зручний час.
-            </p>
-          </RevealOnScroll>
+    <section id="booking" className="bg-dark">
+      <div className="grid grid-cols-1 lg:grid-cols-2">
+        {/* left: form panel */}
+        <div className="px-6 py-24 md:px-10 lg:py-32 lg:px-16">
+          <div className="mx-auto max-w-lg">
+            <p className="font-sans text-xs uppercase tracking-[0.3em] text-gold">Записатися</p>
+            <h2 className="mt-6 font-display text-4xl leading-[1.05] text-cream sm:text-5xl">
+              <SplitText as="span" text="Запис на" className="block" scrollTrigger />
+              <SplitText as="span" text="процедуру" className="block" scrollTrigger delay={0.1} />
+            </h2>
+
+            <RevealOnScroll delay={0.2}>
+              <form onSubmit={handleSubmit} className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2">
+                <input name="name" required placeholder="Ваше ім'я" className={inputClass} />
+                <input name="phone" required placeholder="Телефон" className={inputClass} />
+                <select name="service" required defaultValue="" className={inputClass}>
+                  <option value="" disabled>
+                    Послуга
+                  </option>
+                  {services.map((s) => (
+                    <option key={s.id} value={s.title}>
+                      {s.title}
+                    </option>
+                  ))}
+                </select>
+                <input name="date" type="date" required aria-label="Дата" className={inputClass} />
+                <input name="time" type="time" required aria-label="Час" className={inputClass} />
+                <input name="comment" placeholder="Коментар" className={inputClass} />
+
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    data-cursor="magnetic"
+                    className="w-full rounded-full bg-gold px-8 py-4 text-center font-sans text-sm uppercase tracking-[0.12em] text-dark transition-colors hover:bg-gold/90 disabled:opacity-60 sm:w-auto"
+                  >
+                    {status === "submitting" ? "Надсилаємо…" : "Записатися онлайн →"}
+                  </button>
+
+                  <AnimatePresence mode="wait">
+                    {status === "success" && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="mt-5 flex items-center gap-2 font-sans text-sm text-cream"
+                      >
+                        <CheckCircle2 className="h-5 w-5 text-gold" strokeWidth={1.5} />
+                        Дякуємо! Ми зв&apos;яжемось з вами найближчим часом.
+                      </motion.div>
+                    )}
+                    {status === "error" && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="mt-5 flex items-center gap-2 font-sans text-sm text-red-300"
+                      >
+                        <AlertCircle className="h-5 w-5" strokeWidth={1.5} />
+                        {errorMessage}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </form>
+            </RevealOnScroll>
+          </div>
         </div>
 
-        <RevealOnScroll delay={0.15}>
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-7 sm:grid-cols-2">
-            <input name="name" required placeholder="Ваше ім'я" className={inputClass} />
-            <input name="phone" required placeholder="Номер телефону" className={inputClass} />
-            <input name="instagram" placeholder="Instagram (необов'язково)" className={inputClass} />
-            <select name="service" required defaultValue="" className={inputClass}>
-              <option value="" disabled>
-                Оберіть послугу
-              </option>
-              {services.map((s) => (
-                <option key={s.id} value={s.title}>
-                  {s.title}
-                </option>
-              ))}
-            </select>
-            <select name="master" defaultValue="" className={inputClass}>
-              <option value="">Будь-який майстер</option>
-              {team.map((m) => (
-                <option key={m.id} value={m.name}>
-                  {m.name}
-                </option>
-              ))}
-            </select>
-            <input name="date" type="date" required className={inputClass} />
-            <input name="time" type="time" required className={inputClass} />
-            <input name="comment" placeholder="Коментар" className={`${inputClass} sm:col-span-2`} />
-
-            <div className="sm:col-span-2">
-              <MagneticButton
-                type="submit"
-                className="w-full rounded-full bg-primary px-8 py-4 font-sans text-sm uppercase tracking-[0.12em] text-background hover:bg-primary/90 disabled:opacity-60 sm:w-auto"
+        {/* right: image + contacts */}
+        <div className="relative min-h-[420px] lg:min-h-full">
+          <ImagePlaceholder
+            aspect="fill"
+            label="Кабінет для процедур"
+            src="/images/treatment-room.jpg"
+            alt="Кабінет для процедур у студії Alona Lukyanenko"
+            className="h-full w-full rounded-none border-none"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark via-dark/85 to-transparent p-6 pt-20 md:p-10 md:pt-28">
+            <p className="font-sans text-xs uppercase tracking-[0.24em] text-gold">Контакти</p>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <a
+                href={settings.contacts.phoneHref}
+                className="flex items-center gap-3 font-sans text-sm text-cream transition-colors hover:text-gold"
               >
-                {status === "submitting" ? "Надсилаємо…" : "Записатися онлайн"}
-              </MagneticButton>
-
-              <AnimatePresence mode="wait">
-                {status === "success" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="mt-5 flex items-center gap-2 font-sans text-sm text-primary"
-                  >
-                    <CheckCircle2 className="h-5 w-5 text-gold" strokeWidth={1.5} />
-                    Дякуємо! Ми зв&apos;яжемось з вами найближчим часом.
-                  </motion.div>
-                )}
-                {status === "error" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="mt-5 flex items-center gap-2 font-sans text-sm text-red-700"
-                  >
-                    <AlertCircle className="h-5 w-5" strokeWidth={1.5} />
-                    {errorMessage}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                <Phone className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
+                {settings.contacts.phone}
+              </a>
+              <a
+                href={settings.contacts.instagramHref}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 font-sans text-sm text-cream transition-colors hover:text-gold"
+              >
+                <Instagram className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
+                {settings.contacts.instagram}
+              </a>
+              <a
+                href={settings.contacts.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 font-sans text-sm text-cream transition-colors hover:text-gold"
+              >
+                <MapPin className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
+                {settings.contacts.address}
+              </a>
+              <p className="flex items-center gap-3 font-sans text-sm text-cream/80">
+                <Clock className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
+                {settings.workingHours[0]?.days} {settings.workingHours[0]?.hours}
+              </p>
             </div>
-          </form>
-        </RevealOnScroll>
+            <a
+              href={settings.contacts.instagramHref}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="magnetic"
+              className="mt-7 inline-flex items-center gap-2 rounded-full border border-gold/60 px-6 py-3 font-sans text-[13px] uppercase tracking-[0.12em] text-cream transition-colors hover:border-gold hover:bg-gold/10"
+            >
+              Написати в Instagram
+              <span aria-hidden>→</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,110 +1,42 @@
 [
   {
-    "id": "haircuts",
-    "title": "Стрижки",
-    "icon": "Scissors",
-    "description": "Індивідуальна стрижка, що підкреслює риси обличчя, структуру волосся та ваш характер.",
-    "duration": "60 хв",
-    "priceFrom": "від 600 ₴",
-    "category": "hair"
-  },
-  {
-    "id": "coloring",
-    "title": "Фарбування волосся",
-    "icon": "Palette",
-    "description": "Балаяж, омбре, складне тонування та стійкі кольори преміум-класу.",
-    "duration": "від 120 хв",
-    "priceFrom": "від 1200 ₴",
-    "category": "hair"
-  },
-  {
-    "id": "restoration",
-    "title": "Відновлення волосся",
-    "icon": "Sparkles",
-    "description": "Кератинове відновлення, ботокс для волосся та глибоке живлення структури.",
-    "duration": "90 хв",
-    "priceFrom": "від 900 ₴",
-    "category": "hair"
-  },
-  {
-    "id": "styling",
-    "title": "Укладка волосся",
-    "icon": "Wind",
-    "description": "Об'ємна укладка, локони та вечірні зачіски для будь-якої події.",
-    "duration": "45 хв",
-    "priceFrom": "від 500 ₴",
-    "category": "hair"
-  },
-  {
-    "id": "manicure",
-    "title": "Манікюр",
-    "icon": "Hand",
-    "description": "Класичний і апаратний манікюр з ідеально стійким покриттям гель-лак.",
-    "duration": "75 хв",
-    "priceFrom": "від 450 ₴",
-    "category": "nails"
-  },
-  {
-    "id": "pedicure",
-    "title": "Педикюр",
-    "icon": "Footprints",
-    "description": "Апаратний педикюр преміум-рівня з естетичним, дбайливим доглядом.",
-    "duration": "90 хв",
-    "priceFrom": "від 650 ₴",
-    "category": "nails"
-  },
-  {
-    "id": "nail-extension",
-    "title": "Нарощування нігтів",
-    "icon": "Gem",
-    "description": "Моделювання ідеальної форми гелем та дизайн будь-якої складності.",
-    "duration": "120 хв",
-    "priceFrom": "від 800 ₴",
-    "category": "nails"
-  },
-  {
-    "id": "eyebrows",
+    "id": "brows",
     "title": "Брови",
     "icon": "Eye",
-    "description": "Корекція форми, ламінування та фарбування бровей хною.",
+    "description": "Корекція форми та фарбування брів для виразного, доглянутого погляду.",
     "duration": "40 хв",
-    "priceFrom": "від 350 ₴",
-    "category": "face"
+    "priceFrom": "від 500 грн",
+    "category": "brows",
+    "image": "/images/service-brows.jpg"
   },
   {
-    "id": "eyelashes",
+    "id": "lashes",
     "title": "Вії",
     "icon": "Feather",
-    "description": "Нарощування, ламінування та фарбування вій для виразного погляду.",
+    "description": "Нарощування вій різних об'ємів — від природного ефекту до виразного.",
     "duration": "90 хв",
-    "priceFrom": "від 600 ₴",
-    "category": "face"
+    "priceFrom": "від 900 грн",
+    "category": "lashes",
+    "image": "/images/service-lashes.jpg"
   },
   {
-    "id": "makeup",
-    "title": "Макіяж",
-    "icon": "Brush",
-    "description": "Денний, вечірній та весільний макіяж під ваш образ і подію.",
-    "duration": "60 хв",
-    "priceFrom": "від 1000 ₴",
-    "category": "face"
+    "id": "laser",
+    "title": "Лазерна епіляція",
+    "icon": "Zap",
+    "description": "Сучасна лазерна епіляція на новітньому обладнанні, безпечно та комфортно.",
+    "duration": "30 хв",
+    "priceFrom": "від 900 грн",
+    "category": "laser",
+    "image": "/images/service-laser.jpg"
   },
   {
-    "id": "beauty-care",
-    "title": "Догляд за шкірою",
+    "id": "face",
+    "title": "Догляд за обличчям",
     "icon": "Droplet",
-    "description": "Чистка обличчя та відновлюючі процедури для сяючої шкіри.",
+    "description": "Професійний догляд за шкірою — свіжість, сяйво та відчуття комфорту.",
     "duration": "60 хв",
-    "priceFrom": "від 700 ₴",
-    "category": "care"
-  },
-  {
-    "id": "complex",
-    "title": "Комплексні послуги",
-    "icon": "Layers",
-    "description": "Персональні програми краси, що поєднують кілька процедур в один день.",
-    "duration": "від 3 год",
-    "priceFrom": "індивідуально",
-    "category": "care"
+    "priceFrom": "від 800 грн",
+    "category": "face",
+    "image": "/images/service-face.jpg"
   }
 ]

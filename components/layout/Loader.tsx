@@ -37,7 +37,7 @@ export function Loader() {
     <AnimatePresence>
       {!done && (
         <motion.div
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background"
+          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-dark"
           exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -45,14 +45,14 @@ export function Loader() {
             initial={{ opacity: 0, letterSpacing: "0.4em" }}
             animate={{ opacity: 1, letterSpacing: "0.15em" }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-4xl text-primary md:text-6xl"
+            className="font-display text-4xl text-cream md:text-6xl"
           >
             A <span className="text-gold">·</span> L
           </motion.div>
-          <div className="mt-8 font-sans text-xs tracking-[0.4em] text-secondary">
+          <div className="mt-8 font-sans text-xs tracking-[0.4em] text-cream/50">
             {progress}%
           </div>
-          <div className="mt-6 h-px w-40 overflow-hidden bg-cardBorder">
+          <div className="mt-6 h-px w-40 overflow-hidden bg-cream/15">
             <motion.div
               className="h-full bg-gold"
               style={{ width: `${progress}%` }}

@@ -1,33 +1,27 @@
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Services } from "@/components/sections/Services";
-import { Portfolio } from "@/components/sections/Portfolio";
-import { Team } from "@/components/sections/Team";
+import { Benefits } from "@/components/sections/Benefits";
 import { WhyUs } from "@/components/sections/WhyUs";
-import { Process } from "@/components/sections/Process";
-import { Pricing } from "@/components/sections/Pricing";
-import { Reviews } from "@/components/sections/Reviews";
-import { FAQ } from "@/components/sections/FAQ";
+import { Services } from "@/components/sections/Services";
+import { FeaturedService } from "@/components/sections/FeaturedService";
+import { Portfolio } from "@/components/sections/Portfolio";
+import { Philosophy } from "@/components/sections/Philosophy";
+import { BeforeAfter } from "@/components/sections/BeforeAfter";
+import { Testimonials } from "@/components/sections/Reviews";
 import { Booking } from "@/components/sections/Booking";
-import { Contacts } from "@/components/sections/Contacts";
-import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <About />
-      <Services />
-      <Portfolio />
-      <Team />
+      <Benefits />
       <WhyUs />
-      <Process />
-      <Pricing />
-      <Reviews />
-      <FAQ />
+      <Services />
+      <FeaturedService />
+      <Portfolio />
+      <Philosophy />
+      <BeforeAfter />
+      <Testimonials />
       <Booking />
-      <Contacts />
-      <FinalCTA />
     </>
   );
 }

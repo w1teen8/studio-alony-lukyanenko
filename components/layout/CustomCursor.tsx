@@ -40,7 +40,7 @@ export function CustomCursor() {
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[100] rounded-full bg-primary mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[100] rounded-full bg-gold mix-blend-difference"
         style={{ x: springX, y: springY, translateX: "-50%", translateY: "-50%" }}
         animate={{ width: isPointer ? 52 : 10, height: isPointer ? 52 : 10 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -56,7 +56,7 @@ export function CustomCursor() {
           width: 140,
           height: 140,
           background:
-            "radial-gradient(circle, rgba(200,164,105,0.35), transparent 70%)",
+            "radial-gradient(circle, rgba(200,169,107,0.35), transparent 70%)",
         }}
       />
     </>

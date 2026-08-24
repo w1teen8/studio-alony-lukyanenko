@@ -5,36 +5,17 @@ export interface Service {
   description: string;
   duration: string;
   priceFrom: string;
-  category: "hair" | "nails" | "face" | "care";
+  category: "brows" | "lashes" | "laser" | "face";
+  image: string;
 }
 
-export interface PriceItem {
-  name: string;
-  duration: string;
-  price: string;
-}
-
-export interface PriceCategory {
-  category: string;
-  items: PriceItem[];
-}
+export type GalleryTileSize = "large" | "wide" | "tall" | "medium" | "small";
 
 export interface GalleryItem {
   id: string;
-  category: "hair" | "coloring" | "manicure" | "pedicure" | "eyebrows" | "before-after";
+  category: "brows" | "lashes" | "laser" | "face";
   title: string;
-  aspect: "portrait" | "square" | "landscape";
-  file: string;
-  src?: string;
-}
-
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  experience: string;
-  instagram: string;
-  bio: string;
+  size: GalleryTileSize;
   file: string;
   src?: string;
 }
@@ -45,12 +26,6 @@ export interface Review {
   rating: number;
   text: string;
   service: string;
-}
-
-export interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
 }
 
 export interface WorkingHours {

@@ -44,14 +44,17 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-primary/90 backdrop-blur-xl px-6 py-10"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Перегляд фото: ${current.title}`}
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-dark/95 backdrop-blur-xl px-6 py-10"
           onClick={onClose}
         >
           <button
             type="button"
             onClick={onClose}
             aria-label="Закрити"
-            className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-background transition-colors hover:bg-white/10"
+            className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:bg-cream/10"
             data-cursor="magnetic"
           >
             <X className="h-5 w-5" strokeWidth={1.5} />
@@ -64,7 +67,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
               onNavigate((index - 1 + items.length) % items.length);
             }}
             aria-label="Попереднє фото"
-            className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-background transition-colors hover:bg-white/10 md:left-8"
+            className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:bg-cream/10 md:left-8"
             data-cursor="magnetic"
           >
             <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
@@ -76,19 +79,23 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-xl"
+            className="w-full max-w-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <ImagePlaceholder
-              aspect="portrait"
+              aspect="landscape"
               label={current.title}
               file={current.file}
               src={current.src}
               className="w-full"
+              sizes="90vw"
             />
-            <p className="mt-4 text-center font-sans text-sm uppercase tracking-[0.18em] text-background/70">
-              {current.title}
-            </p>
+            <div className="mt-4 flex items-center justify-between font-sans text-xs uppercase tracking-[0.14em] text-cream/60">
+              <p>{current.title}</p>
+              <p>
+                {index + 1} / {items.length}
+              </p>
+            </div>
           </motion.div>
 
           <button
@@ -98,7 +105,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
               onNavigate((index + 1) % items.length);
             }}
             aria-label="Наступне фото"
-            className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-background transition-colors hover:bg-white/10 md:right-8"
+            className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:bg-cream/10 md:right-8"
             data-cursor="magnetic"
           >
             <ChevronRight className="h-5 w-5" strokeWidth={1.5} />

@@ -3,30 +3,30 @@
 @tailwind utilities;
 
 html {
-  background-color: #faf8f6;
+  background-color: #faf7f0;
 }
 
 body {
-  color: #2a2827;
-  background-color: #faf8f6;
+  color: #12241c;
+  background-color: #faf7f0;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: #d7b7c8;
-  color: #2a2827;
+  background-color: #c8a96b;
+  color: #07150f;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #faf8f6;
+  background: #faf7f0;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(42, 40, 39, 0.18);
+  background-color: rgba(18, 36, 28, 0.2);
   border-radius: 999px;
-  border: 2px solid #faf8f6;
+  border: 2px solid #faf7f0;
 }
 
 @media (min-width: 768px) {
@@ -38,10 +38,10 @@ body {
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(7, 21, 15, 0.78);
+  border-bottom: 1px solid rgba(200, 169, 107, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .text-balance {
@@ -50,6 +50,14 @@ body {
 
 .font-feature-editorial {
   font-feature-settings: "ss01" 1, "liga" 1;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes fade-in-up {

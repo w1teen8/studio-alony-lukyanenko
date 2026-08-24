@@ -25,40 +25,43 @@ const inter = Inter({
 });
 
 const siteUrl = "https://w1teen8.github.io/studio-alony-lukyanenko";
+const ogImage = `${siteUrl}/images/hero-face.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Studio Alony Lukyanenko — beauty studio у Тарасівці",
-    template: "%s — Studio Alony Lukyanenko",
+    default: "Alona Lukyanenko Beauty Studio — брови, вії, лазерна епіляція у Києві",
+    template: "%s — Alona Lukyanenko Beauty Studio",
   },
   description:
-    "Studio Alony Lukyanenko — сучасна студія краси в Тарасівці: стрижки, фарбування, манікюр, педикюр, брови, вії, макіяж та комплексний догляд. Естетика, точність, професійний сервіс.",
+    "Alona Lukyanenko Beauty Studio — студія краси в Києві: корекція та фарбування брів, нарощування вій, лазерна епіляція та професійний догляд за обличчям. Естетика, точність, преміальний сервіс.",
   keywords: [
     "beauty studio",
-    "hair salon",
-    "manicure",
-    "pedicure",
-    "beauty services",
-    "Tarasivka",
-    "студія краси Тарасівка",
-    "манікюр Тарасівка",
-    "перукарня Тарасівка",
+    "brow studio",
+    "eyelash extensions",
+    "laser hair removal",
+    "beauty studio Kyiv",
+    "студія краси Київ",
+    "брови Київ",
+    "нарощування вій Київ",
+    "лазерна епіляція Київ",
+    "догляд за обличчям",
   ],
   openGraph: {
     type: "website",
     locale: "uk_UA",
     url: siteUrl,
-    siteName: "Studio Alony Lukyanenko",
-    title: "Studio Alony Lukyanenko — beauty studio у Тарасівці",
+    siteName: "Alona Lukyanenko Beauty Studio",
+    title: "Alona Lukyanenko Beauty Studio — краса, що відчувається легкою",
     description:
-      "Сучасна студія краси, де естетика, точність і професійний догляд створюють враження, що залишається надовго.",
+      "Студія краси в Києві: брови, вії, лазерна епіляція та догляд за обличчям. Індивідуальний підхід і преміальні матеріали.",
+    images: [{ url: ogImage, width: 1536, height: 1024, alt: settings.brand.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Studio Alony Lukyanenko",
-    description:
-      "Сучасна студія краси в Тарасівці: волосся, нігті, брови, вії, макіяж, догляд.",
+    title: "Alona Lukyanenko Beauty Studio",
+    description: "Студія краси в Києві: брови, вії, лазерна епіляція, догляд за обличчям.",
+    images: [ogImage],
   },
   robots: {
     index: true,
@@ -75,7 +78,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "BeautySalon",
     name: settings.brand.name,
-    image: `${siteUrl}/og-image.jpg`,
+    image: ogImage,
     telephone: settings.contacts.phone,
     email: settings.contacts.email,
     address: {

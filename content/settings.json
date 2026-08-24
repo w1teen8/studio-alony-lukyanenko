@@ -1,31 +1,28 @@
 {
   "brand": {
-    "name": "Studio Alony Lukyanenko",
-    "shortName": "Alony Lukyanenko",
-    "tagline": "Beauty studio"
+    "name": "Alona Lukyanenko Beauty Studio",
+    "shortName": "ALONA LUKYANENKO",
+    "tagline": "Beauty Studio"
   },
   "contacts": {
-    "phone": "+380 XX XXX XX XX",
-    "phoneHref": "tel:+380000000000",
-    "instagram": "@alony.lukyanenko",
-    "instagramHref": "https://instagram.com/",
-    "email": "hello@alonylukyanenko.studio",
-    "address": "с. Тарасівка, Київська область, Україна",
-    "mapsUrl": "https://www.google.com/maps/place/Studiya+Al%CA%B9ony+Luk'yanenko/@50.3367725,30.3048148,17z",
-    "mapEmbedUrl": "https://www.google.com/maps?q=50.3367725,30.3048148&z=17&output=embed",
-    "coordinates": { "lat": 50.3367725, "lng": 30.3048148 }
+    "phone": "+38 (063) 123 45 67",
+    "phoneHref": "tel:+380631234567",
+    "instagram": "@alona_lukyanenko_studio",
+    "instagramHref": "https://instagram.com/alona_lukyanenko_studio",
+    "email": "hello@alonalukyanenko.studio",
+    "address": "м. Київ, вул. Хрещатик, 25",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%D0%A5%D1%80%D0%B5%D1%89%D0%B0%D1%82%D0%B8%D0%BA%2025%2C%20%D0%9A%D0%B8%D1%97%D0%B2",
+    "mapEmbedUrl": "https://www.google.com/maps?q=50.4483,30.5234&z=16&output=embed",
+    "coordinates": { "lat": 50.4483, "lng": 30.5234 }
   },
-  "workingHours": [
-    { "days": "Пн — Пт", "hours": "09:00 — 20:00" },
-    { "days": "Сб", "hours": "10:00 — 18:00" },
-    { "days": "Нд", "hours": "вихідний" }
-  ],
+  "workingHours": [{ "days": "Щодня", "hours": "10:00 — 20:00" }],
   "stats": [
-    { "value": "1000+", "label": "Задоволених клієнток" },
-    { "value": "Premium", "label": "Матеріали" },
-    { "value": "Certified", "label": "Спеціалісти" }
+    { "value": "10+", "label": "років досвіду" },
+    { "value": "1000+", "label": "задоволених клієнтів" },
+    { "value": "5000+", "label": "успішних процедур" },
+    { "value": "98%", "label": "клієнтів рекомендують нас" }
   ],
   "media": {
-    "heroImage": null
+    "heroImage": "/images/hero-face.png"
   }
 }
