@@ -6,8 +6,7 @@
     "description": "Корекція форми та фарбування брів для виразного, доглянутого погляду.",
     "duration": "40 хв",
     "priceFrom": "від 500 грн",
-    "category": "brows",
-    "image": "/images/service-brows.jpg"
+    "category": "brows"
   },
   {
     "id": "lashes",
@@ -16,8 +15,7 @@
     "description": "Нарощування вій різних об'ємів — від природного ефекту до виразного.",
     "duration": "90 хв",
     "priceFrom": "від 900 грн",
-    "category": "lashes",
-    "image": "/images/service-lashes.jpg"
+    "category": "lashes"
   },
   {
     "id": "laser",
@@ -26,8 +24,7 @@
     "description": "Сучасна лазерна епіляція на новітньому обладнанні, безпечно та комфортно.",
     "duration": "30 хв",
     "priceFrom": "від 900 грн",
-    "category": "laser",
-    "image": "/images/service-laser.jpg"
+    "category": "laser"
   },
   {
     "id": "face",
@@ -36,7 +33,6 @@
     "description": "Професійний догляд за шкірою — свіжість, сяйво та відчуття комфорту.",
     "duration": "60 хв",
     "priceFrom": "від 800 грн",
-    "category": "face",
-    "image": "/images/service-face.jpg"
+    "category": "face"
   }
 ]

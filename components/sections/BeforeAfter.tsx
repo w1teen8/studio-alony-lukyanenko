@@ -1,14 +1,9 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import Image from "next/image";
-import { MoveHorizontal } from "lucide-react";
+import { MoveHorizontal, Circle, Sparkles } from "lucide-react";
 import { SplitText } from "@/components/ui/SplitText";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import { withBasePath } from "@/lib/basePath";
-
-const BEFORE_SRC = withBasePath("/images/portfolio-04.jpg");
-const AFTER_SRC = withBasePath("/images/portfolio-06.jpg");
 
 export function BeforeAfter() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -72,26 +67,42 @@ export function BeforeAfter() {
             onPointerLeave={onPointerUp}
             className="relative mx-auto aspect-[16/10] w-full max-w-3xl touch-none select-none overflow-hidden rounded-luxury shadow-elegant outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
-            <Image
-              src={AFTER_SRC}
-              alt="Після процедури"
-              fill
-              draggable={false}
-              className="pointer-events-none object-cover"
-              sizes="(max-width: 768px) 100vw, 768px"
-            />
+            {/* "after" — black base, gold glow and gold icon, vivid */}
+            <div className="absolute inset-0 flex items-center justify-center bg-black">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-70"
+                style={{
+                  background: "radial-gradient(closest-side, rgba(200,169,107,0.32), transparent 72%)",
+                  backgroundPosition: "65% 40%",
+                  backgroundRepeat: "no-repeat",
+                }}
+              />
+              <Sparkles className="relative h-14 w-14 text-gold/85" strokeWidth={1} />
+            </div>
+
+            {/* "before" — same black base, muted forest glow only, no gold — clipped to the handle */}
             <div
               className="absolute inset-0 overflow-hidden"
               style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
             >
-              <Image
-                src={BEFORE_SRC}
-                alt="До процедури"
-                fill
-                draggable={false}
-                className="pointer-events-none object-cover"
-                sizes="(max-width: 768px) 100vw, 768px"
-              />
+              <div className="absolute inset-0 flex h-full w-full items-center justify-center bg-black">
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-60"
+                  style={{
+                    background: "radial-gradient(closest-side, rgba(13,33,24,0.9), transparent 70%)",
+                    backgroundPosition: "35% 60%",
+                    backgroundRepeat: "no-repeat",
+                  }}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-20"
+                  style={{
+                    backgroundImage: "radial-gradient(circle, #F3EBDD 1px, transparent 1px)",
+                    backgroundSize: "22px 22px",
+                  }}
+                />
+                <Circle className="relative h-14 w-14 text-cream/25" strokeWidth={1} />
+              </div>
             </div>
 
             <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-dark/70 px-4 py-1.5 font-sans text-[11px] uppercase tracking-[0.14em] text-cream">

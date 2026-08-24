@@ -7,6 +7,7 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { SplitText } from "@/components/ui/SplitText";
 import { cn } from "@/lib/utils";
 import { gallery } from "@/lib/content";
+import { categoryIcons } from "@/lib/categoryIcons";
 import type { GalleryItem, GalleryTileSize } from "@/lib/types";
 
 const categories: { id: GalleryItem["category"] | "all"; label: string }[] = [
@@ -82,6 +83,8 @@ export function Portfolio() {
                 file={item.file}
                 src={item.src}
                 variantIndex={i}
+                icon={categoryIcons[item.category]}
+                iconSize={item.size === "large" ? "lg" : "md"}
                 className="h-full w-full transition-transform duration-700 ease-luxury group-hover:scale-[1.05]"
                 sizes="(max-width: 768px) 50vw, 25vw"
               />

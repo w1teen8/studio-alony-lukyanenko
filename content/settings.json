@@ -23,6 +23,6 @@
     { "value": "98%", "label": "клієнтів рекомендують нас" }
   ],
   "media": {
-    "heroImage": "/images/hero-face.png"
+    "heroImage": null
   }
 }

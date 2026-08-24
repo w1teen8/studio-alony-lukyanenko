@@ -25,7 +25,10 @@ const inter = Inter({
 });
 
 const siteUrl = "https://w1teen8.github.io/studio-alony-lukyanenko";
-const ogImage = `${siteUrl}/images/hero-face.png`;
+// No photo assets ship with the site (brand art panels are rendered in
+// CSS instead) — reuse the favicon mark as the OG/JSON-LD image so this
+// doesn't point at a non-existent file.
+const ogImage = `${siteUrl}/icon.svg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,7 +58,7 @@ export const metadata: Metadata = {
     title: "Alona Lukyanenko Beauty Studio — краса, що відчувається легкою",
     description:
       "Студія краси в Києві: брови, вії, лазерна епіляція та догляд за обличчям. Індивідуальний підхід і преміальні матеріали.",
-    images: [{ url: ogImage, width: 1536, height: 1024, alt: settings.brand.name }],
+    images: [{ url: ogImage, width: 64, height: 64, alt: settings.brand.name }],
   },
   twitter: {
     card: "summary_large_image",

@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, UserRound } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { SplitText } from "@/components/ui/SplitText";
 import { RevealOnScroll, StaggerGroup, StaggerItem } from "@/components/ui/RevealOnScroll";
@@ -22,9 +22,10 @@ export function WhyUs() {
             <ImagePlaceholder
               aspect="portrait"
               label="Портрет Альони Лук'яненко в студії"
-              src="/images/studio-portrait.jpg"
               alt="Альона Лук'яненко у своїй студії краси"
               className="h-full w-full shadow-elegant"
+              icon={UserRound}
+              iconSize="lg"
               sizes="(max-width: 1024px) 100vw, 32vw"
             />
           </RevealOnScroll>

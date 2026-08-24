@@ -1,3 +1,4 @@
+import { Sparkles, Wind, Droplet } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { SplitText } from "@/components/ui/SplitText";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
@@ -61,6 +62,8 @@ export function Hero() {
                 alt="Крупний портрет обличчя — результат догляду в студії Alona Lukyanenko"
                 className="aspect-[4/5] w-full shadow-elegant"
                 priority
+                icon={Sparkles}
+                iconSize="lg"
                 sizes="(max-width: 1024px) 80vw, 34vw"
               />
 
@@ -78,9 +81,10 @@ export function Hero() {
               <ImagePlaceholder
                 aspect="fill"
                 label="Догляд за волоссям"
-                src="/images/hero-hair.jpg"
                 alt="Деталь: доглянуте волосся"
                 className="aspect-square border-4 border-dark shadow-elegant sm:border-[6px]"
+                icon={Wind}
+                variantIndex={1}
                 sizes="20vw"
               />
             </div>
@@ -90,9 +94,10 @@ export function Hero() {
               <ImagePlaceholder
                 aspect="fill"
                 label="Догляд за тілом"
-                src="/images/hero-body.jpg"
                 alt="Деталь: результат догляду за тілом"
                 className="aspect-[3/4] border-4 border-dark shadow-elegant sm:border-[6px]"
+                icon={Droplet}
+                variantIndex={2}
                 sizes="18vw"
               />
             </div>

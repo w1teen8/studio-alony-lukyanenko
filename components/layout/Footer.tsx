@@ -1,6 +1,5 @@
-import { Instagram, Facebook, Send } from "lucide-react";
+import { Instagram, Facebook, Send, MapPin } from "lucide-react";
 import { settings } from "@/lib/content";
-import { withBasePath } from "@/lib/basePath";
 
 const navLinks = [
   { label: "Послуги", href: "#services" },
@@ -112,16 +111,13 @@ export function Footer() {
               href={settings.contacts.mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 block overflow-hidden rounded-luxury-sm border border-cream/15 opacity-80 grayscale transition-opacity duration-500 hover:opacity-100 hover:grayscale-0"
-              aria-label="Відкрити карту"
+              className="mt-4 flex h-16 items-center gap-3 overflow-hidden rounded-luxury-sm border border-cream/15 px-4 opacity-80 transition-opacity duration-300 hover:opacity-100"
+              aria-label="Відкрити карту — розташування студії на вул. Хрещатик, 25"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={withBasePath("/images/map.jpg")}
-                alt="Карта — розташування студії на вул. Хрещатик, 25"
-                className="h-20 w-full object-cover"
-                loading="lazy"
-              />
+              <MapPin className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
+              <span className="font-sans text-xs uppercase tracking-[0.1em] text-cream/70">
+                Дивитися на карті
+              </span>
             </a>
           </div>
         </div>

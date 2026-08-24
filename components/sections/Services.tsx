@@ -7,6 +7,7 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { SplitText } from "@/components/ui/SplitText";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { services } from "@/lib/content";
+import { categoryIcons } from "@/lib/categoryIcons";
 
 export function Services() {
   const [hovered, setHovered] = useState<string | null>(null);
@@ -77,9 +78,10 @@ export function Services() {
                     <ImagePlaceholder
                       aspect="fill"
                       label={activeService.title}
-                      src={activeService.image}
                       alt={activeService.title}
                       className="h-full w-full rounded-none border-none"
+                      icon={categoryIcons[activeService.category]}
+                      iconSize="lg"
                       sizes="320px"
                     />
                   </motion.div>

@@ -4,6 +4,7 @@ import { useEffect, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { categoryIcons } from "@/lib/categoryIcons";
 import type { GalleryItem } from "@/lib/types";
 
 interface LightboxProps {
@@ -87,6 +88,8 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
               label={current.title}
               file={current.file}
               src={current.src}
+              icon={categoryIcons[current.category]}
+              iconSize="lg"
               className="w-full"
               sizes="90vw"
             />

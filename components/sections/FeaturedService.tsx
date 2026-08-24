@@ -1,3 +1,4 @@
+import { Droplet } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { SplitText } from "@/components/ui/SplitText";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
@@ -10,9 +11,10 @@ export function FeaturedService() {
           <ImagePlaceholder
             aspect="fill"
             label="Ритуал догляду за обличчям"
-            src="/images/service-face.jpg"
             alt="Процедура професійного догляду за обличчям у студії"
             className="h-full w-full rounded-none border-none"
+            icon={Droplet}
+            iconSize="lg"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </RevealOnScroll>

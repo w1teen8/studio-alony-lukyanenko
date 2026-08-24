@@ -4,55 +4,48 @@
     "category": "brows",
     "title": "Архітектура брів",
     "size": "large",
-    "file": "portfolio-01.jpg",
-    "src": "/images/portfolio-01.jpg"
+    "file": "portfolio-01.jpg"
   },
   {
     "id": "g2",
     "category": "lashes",
     "title": "Об'ємне нарощування вій",
     "size": "small",
-    "file": "portfolio-02.jpg",
-    "src": "/images/portfolio-02.jpg"
+    "file": "portfolio-02.jpg"
   },
   {
     "id": "g3",
     "category": "lashes",
     "title": "Ефект відкритого погляду",
     "size": "small",
-    "file": "portfolio-03.jpg",
-    "src": "/images/portfolio-03.jpg"
+    "file": "portfolio-03.jpg"
   },
   {
     "id": "g4",
     "category": "face",
     "title": "Доглянута шкіра обличчя та шиї",
     "size": "tall",
-    "file": "portfolio-04.jpg",
-    "src": "/images/portfolio-04.jpg"
+    "file": "portfolio-04.jpg"
   },
   {
     "id": "g5",
     "category": "face",
     "title": "Сяюча шкіра обличчя",
     "size": "wide",
-    "file": "portfolio-05.jpg",
-    "src": "/images/portfolio-05.jpg"
+    "file": "portfolio-05.jpg"
   },
   {
     "id": "g6",
     "category": "laser",
     "title": "Лазерна епіляція ніг",
     "size": "medium",
-    "file": "portfolio-06.jpg",
-    "src": "/images/portfolio-06.jpg"
+    "file": "portfolio-06.jpg"
   },
   {
     "id": "g7",
     "category": "face",
     "title": "Ритуал для обличчя",
     "size": "medium",
-    "file": "portfolio-07.jpg",
-    "src": "/images/portfolio-07.jpg"
+    "file": "portfolio-07.jpg"
   }
 ]

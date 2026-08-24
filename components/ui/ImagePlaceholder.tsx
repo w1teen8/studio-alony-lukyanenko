@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
+import { Sparkles, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { withBasePath } from "@/lib/basePath";
 
@@ -22,11 +22,15 @@ const aspectClass: Record<Aspect, string> = {
   fill: "h-full w-full",
 };
 
-const gradientVariants = [
-  "from-gold/25 via-surface to-dark/10",
-  "from-dark/15 via-surface to-gold/20",
-  "from-gold/15 via-bg to-dark/15",
-];
+// Fixed glow positions we cycle through so a grid of tiles (portfolio,
+// services) reads as a deliberate set rather than identical repeats.
+const glowPosition = ["30% 25%", "70% 70%", "50% 15%"];
+
+const iconSizeClass = {
+  sm: "h-7 w-7 sm:h-8 sm:w-8",
+  md: "h-9 w-9 sm:h-11 sm:w-11",
+  lg: "h-14 w-14 sm:h-16 sm:w-16",
+};
 
 interface ImagePlaceholderProps {
   aspect?: Aspect;
@@ -38,18 +42,22 @@ interface ImagePlaceholderProps {
   variantIndex?: number;
   priority?: boolean;
   sizes?: string;
+  /** Brand icon shown on the art-panel fallback used in place of a photo. */
+  icon?: LucideIcon;
+  iconSize?: keyof typeof iconSizeClass;
 }
 
 export function ImagePlaceholder({
   aspect = "square",
   label,
-  file,
   src,
   alt,
   className,
   variantIndex = 0,
   priority = false,
   sizes = "(max-width: 768px) 100vw, 50vw",
+  icon: Icon = Sparkles,
+  iconSize = "md",
 }: ImagePlaceholderProps) {
   if (src) {
     return (
@@ -72,46 +80,49 @@ export function ImagePlaceholder({
     );
   }
 
-  const gradient = gradientVariants[variantIndex % gradientVariants.length];
-
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-luxury border border-ink/10",
-        "bg-gradient-to-br",
-        gradient,
+        "group/art relative overflow-hidden rounded-luxury bg-black shadow-[inset_0_0_0_1px_rgba(200,169,107,0.22)]",
         aspectClass[aspect],
         className
       )}
       role="img"
       aria-label={alt ?? label}
     >
+      {/* faint forest-green depth, opposite corner from the gold glow */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 opacity-[0.55]"
         style={{
-          backgroundImage:
-            "radial-gradient(circle, #12241C 1px, transparent 1px)",
-          backgroundSize: "18px 18px",
+          background: "radial-gradient(closest-side, rgba(13,33,24,0.9), transparent 70%)",
+          backgroundPosition: glowPosition[(variantIndex + 1) % glowPosition.length],
+          backgroundRepeat: "no-repeat",
         }}
       />
       <div
-        className="pointer-events-none absolute -inset-1/3 opacity-40 blur-3xl"
+        className="pointer-events-none absolute inset-0 opacity-[0.38]"
         style={{
-          background:
-            "radial-gradient(closest-side, rgba(200,169,107,0.35), transparent)",
+          background: `radial-gradient(closest-side, rgba(200,169,107,0.28), transparent 72%)`,
+          backgroundPosition: glowPosition[variantIndex % glowPosition.length],
+          backgroundRepeat: "no-repeat",
         }}
       />
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-        <ImageIcon className="h-6 w-6 text-ink/30" strokeWidth={1.25} aria-hidden />
-        <span className="max-w-[80%] font-sans text-[11px] uppercase tracking-[0.18em] text-ink/50">
-          {label}
-        </span>
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
+        style={{
+          backgroundImage: "radial-gradient(circle, #C8A96B 1px, transparent 1px)",
+          backgroundSize: "20px 20px",
+        }}
+      />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <Icon
+          className={cn(
+            iconSizeClass[iconSize],
+            "text-gold/80 transition-transform duration-500 ease-luxury group-hover/art:scale-110"
+          )}
+          strokeWidth={1}
+        />
       </div>
-      {file && (
-        <span className="absolute bottom-3 right-4 font-sans text-[10px] tracking-wide text-ink/25">
-          {file}
-        </span>
-      )}
     </div>
   );
 }

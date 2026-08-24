@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, AlertCircle, Phone, Instagram, MapPin, Clock } from "lucide-react";
+import { CheckCircle2, AlertCircle, Phone, Instagram, MapPin, Clock, Sofa } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { SplitText } from "@/components/ui/SplitText";
@@ -117,9 +117,10 @@ export function Booking() {
           <ImagePlaceholder
             aspect="fill"
             label="Кабінет для процедур"
-            src="/images/treatment-room.jpg"
             alt="Кабінет для процедур у студії Alona Lukyanenko"
             className="h-full w-full rounded-none border-none"
+            icon={Sofa}
+            iconSize="lg"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark via-dark/85 to-transparent p-6 pt-20 md:p-10 md:pt-28">

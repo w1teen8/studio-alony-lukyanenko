@@ -6,7 +6,6 @@ export interface Service {
   duration: string;
   priceFrom: string;
   category: "brows" | "lashes" | "laser" | "face";
-  image: string;
 }
 
 export type GalleryTileSize = "large" | "wide" | "tall" | "medium" | "small";
