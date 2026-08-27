@@ -64,7 +64,7 @@ export function Portfolio() {
           </div>
         </RevealOnScroll>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:auto-rows-[220px]">
+        <div className="mt-12 grid grid-flow-dense grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:auto-rows-[220px]">
           {filtered.map((item, i) => (
             <button
               key={item.id}
